@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ManusClone — AI 任务助手</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-icon">✦</span>
+          <span>ManusClone</span>
+        </div>
+        <button class="new-task-btn" id="newTaskBtn">+ 新任务</button>
+      </div>
+      <div class="task-list" id="taskList">
+        <div class="task-item active">
+          <span class="task-icon">⚡</span>
+          <span class="task-name">当前任务</span>
+        </div>
+      </div>
+      <div class="sidebar-footer">
+        <div class="model-selector">
+          <label>模型引擎</label>
+          <select id="modelSelect">
+            <option value="gpt-4o">GPT-4o</option>
+            <option value="claude-3-5">Claude 3.5 Sonnet</option>
+            <option value="gemini-pro">Gemini Pro</option>
+          </select>
+        </div>
+        <div class="user-info">
+          <div class="avatar">👤</div>
+          <span>访客用户</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Header -->
+      <header class="main-header">
+        <div class="header-left">
+          <h1>任务助手</h1>
+          <span class="status-dot"></span>
+          <span class="status-text">就绪</span>
+        </div>
+        <div class="header-actions">
+          <button class="btn-secondary" id="exportBtn">📤 导出结果</button>
+          <button class="btn-primary" id="runBtn">▶ 执行任务</button>
+        </div>
+      </header>
+
+      <!-- Task Input Section -->
+      <section class="task-input-section">
+        <div class="input-wrapper">
+          <textarea id="taskInput" placeholder="输入你的任务... 例如：帮我调研2026年最火的AI产品，整理成报告" rows="3"></textarea>
+          <div class="input-actions">
+            <div class="template-chips">
+              <button class="chip" data-prompt="帮我调研{topic}，整理成报告">📋 调研报告</button>
+              <button class="chip" data-prompt="比较{product1}和{product2}的优缺点">⚖️ 产品对比</button>
+              <button class="chip" data-prompt="为{topic}写一个营销方案">📣 营销方案</button>
+              <button class="chip" data-prompt="整理{topic}的相关资料，列出关键要点">📝 资料整理</button>
+            </div>
+            <button class="submit-btn" id="submitBtn">开始分解 ✦</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Execution Panel -->
+      <section class="execution-panel" id="executionPanel">
+        <!-- Progress Bar -->
+        <div class="progress-container" id="progressContainer" style="display:none;">
+          <div class="progress-header">
+            <span class="progress-label">任务进度</span>
+            <span class="progress-percent" id="progressPercent">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="progress-steps">
+            <span class="step-indicator" id="currentStepLabel">准备中...</span>
+          </div>
+        </div>
+
+        <!-- Steps Timeline -->
+        <div class="steps-timeline" id="stepsTimeline"></div>
+
+        <!-- Results Section -->
+        <div class="results-section" id="resultsSection" style="display:none;">
+          <div class="results-header">
+            <h2>📦 执行结果</h2>
+            <div class="results-actions">
+              <button class="btn-copy" id="copyResults">📋 复制</button>
+              <button class="btn-save" id="saveResults">💾 保存</button>
+            </div>
+          </div>
+          <div class="results-content" id="resultsContent"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
